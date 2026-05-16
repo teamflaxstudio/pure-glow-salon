@@ -24,12 +24,19 @@ export default function GalleryPage() {
           </TabsList>
           {categories.map((category) => (
             <TabsContent key={category} value={category}>
-              <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              <div className="columns-1 gap-6 md:columns-2 lg:columns-3">
                 {gallery
                   .filter((item) => category === "All" || item.category === category)
-                  .map((item) => (
-                    <Card key={item.title} className="group overflow-hidden">
-                      <div className="relative aspect-[3/4] overflow-hidden">
+                  .map((item, index) => (
+                    <Card
+                      key={item.title}
+                      className="group mb-6 break-inside-avoid overflow-hidden border-foreground/10 bg-card soft-shadow"
+                    >
+                      <div
+                        className={`relative overflow-hidden ${
+                          index % 3 === 1 ? "aspect-square" : "aspect-[3/4]"
+                        }`}
+                      >
                         <Image
                           src={item.image}
                           alt={item.title}

@@ -31,14 +31,24 @@ export default function PricingPage() {
                 {group.items.map((item) => (
                   <Card
                     key={item.name}
-                    className={item.featured ? "border-primary/60 bg-primary/10" : "bg-card"}
+                    className={
+                      item.featured
+                        ? "grain-panel border-primary/70 bg-foreground text-background soft-shadow"
+                        : "border-foreground/10 bg-card/80"
+                    }
                   >
                     <CardContent className="p-7">
-                      {item.featured ? <Badge>Most loved</Badge> : <Badge variant="outline">PureGlow</Badge>}
+                      {item.featured ? (
+                        <Badge className="bg-primary text-primary-foreground">
+                          Most loved
+                        </Badge>
+                      ) : (
+                        <Badge variant="outline">PureGlow</Badge>
+                      )}
                       <h2 className="mt-6 min-h-16 font-serif text-3xl font-semibold">{item.name}</h2>
                       <p className="mt-5 font-serif text-5xl font-semibold text-primary">{item.price}</p>
-                      <Separator className="my-6" />
-                      <div className="space-y-3 text-sm text-muted-foreground">
+                      <Separator className={item.featured ? "my-6 bg-background/20" : "my-6"} />
+                      <div className={item.featured ? "space-y-3 text-sm text-background/70" : "space-y-3 text-sm text-muted-foreground"}>
                         {["Consultation-led service", "Luxury finish products", "Photo-ready styling"].map((feature) => (
                           <p key={feature} className="flex gap-3">
                             <Check className="h-4 w-4 text-primary" />
@@ -46,7 +56,11 @@ export default function PricingPage() {
                           </p>
                         ))}
                       </div>
-                      <Button asChild className="mt-7 w-full" variant={item.featured ? "default" : "outline"}>
+                      <Button
+                        asChild
+                        className="mt-7 w-full"
+                        variant={item.featured ? "default" : "outline"}
+                      >
                         <Link href="/book-appointment">Book This</Link>
                       </Button>
                     </CardContent>

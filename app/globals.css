@@ -1,24 +1,24 @@
 @import "tailwindcss";
 
 :root {
-  --background: #fffaf3;
-  --foreground: #12100e;
-  --card: #ffffff;
+  --background: #fbf4ea;
+  --foreground: #140f0c;
+  --card: #fffdf8;
   --card-foreground: #12100e;
-  --popover: #ffffff;
+  --popover: #fffdf8;
   --popover-foreground: #12100e;
-  --primary: #b7873f;
+  --primary: #c0934f;
   --primary-foreground: #fffaf3;
-  --secondary: #f2e6d5;
+  --secondary: #ead9c2;
   --secondary-foreground: #221a14;
-  --muted: #f6eadf;
-  --muted-foreground: #786a5c;
-  --accent: #f8dfe5;
+  --muted: #f1e4d4;
+  --muted-foreground: #726253;
+  --accent: #f4dbe0;
   --accent-foreground: #2a171b;
-  --border: #e8d9c7;
-  --input: #dfcfbd;
-  --ring: #b7873f;
-  --radius: 0.75rem;
+  --border: #dfcbb3;
+  --input: #d8c2a9;
+  --ring: #c0934f;
+  --radius: 0.5rem;
 }
 
 @theme inline {
@@ -54,6 +54,10 @@
 
 body {
   background: var(--background);
+  background-image:
+    linear-gradient(rgba(20, 15, 12, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(20, 15, 12, 0.035) 1px, transparent 1px);
+  background-size: 72px 72px;
   color: var(--foreground);
   font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
 }
@@ -63,13 +67,50 @@ body {
 }
 
 .luxury-section {
-  padding: 5rem 1.25rem;
+  padding: 5.5rem 1.25rem;
 }
 
 @media (min-width: 768px) {
   .luxury-section {
-    padding: 7rem 2rem;
+    padding: 8rem 2rem;
   }
+}
+
+.editorial-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  color: var(--primary);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+.editorial-kicker::before {
+  content: "";
+  width: 2.4rem;
+  height: 1px;
+  background: currentColor;
+}
+
+.grain-panel {
+  position: relative;
+  overflow: hidden;
+}
+
+.grain-panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.12;
+  background-image: radial-gradient(circle at 1px 1px, currentColor 1px, transparent 0);
+  background-size: 18px 18px;
+}
+
+.soft-shadow {
+  box-shadow: 0 28px 90px rgba(20, 15, 12, 0.13);
 }
 
 .reveal {

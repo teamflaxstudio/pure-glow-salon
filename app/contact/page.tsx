@@ -15,7 +15,7 @@ export default function ContactPage() {
           description="Reach PureGlow Salon for appointments, event beauty, bridal inquiries, and premium service consultations."
         />
         <div className="mt-14 grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
-          <Card className="p-8">
+          <Card className="border-foreground/10 bg-card/90 p-8 soft-shadow">
             <div className="space-y-5 text-sm leading-7 text-muted-foreground">
               <p className="flex gap-3"><MapPin className="h-5 w-5 text-primary" />{contact.address}</p>
               <p className="flex gap-3"><Phone className="h-5 w-5 text-primary" />{contact.phone}</p>
@@ -37,16 +37,20 @@ export default function ContactPage() {
               <Link href="/book-appointment">Book Appointment</Link>
             </Button>
           </Card>
-          <Card className="overflow-hidden bg-foreground p-0 text-background">
-            <div className="grid min-h-[420px] place-items-center bg-[radial-gradient(circle_at_20%_20%,rgba(183,135,63,0.34),transparent_28%),linear-gradient(135deg,#12100e,#2b2119)] p-8 text-center">
+          <Card className="overflow-hidden border-foreground/10 bg-foreground p-0 text-background soft-shadow">
+            <div className="grain-panel grid min-h-[460px] place-items-center bg-[radial-gradient(circle_at_20%_20%,rgba(192,147,79,0.34),transparent_28%),linear-gradient(135deg,#140f0c,#302218)] p-8 text-center">
               <div>
                 <p className="font-serif text-5xl font-semibold">PureGlow Salon</p>
                 <p className="mx-auto mt-5 max-w-md text-background/70">
                   118 Aurora Avenue, tucked between boutique fashion houses and
                   quiet espresso bars in downtown New York.
                 </p>
-                <div className="mx-auto mt-8 h-44 max-w-lg rounded-lg border border-primary/35 bg-background/10 p-4 backdrop-blur">
-                  <div className="h-full rounded-md border border-dashed border-primary/45" />
+                <div className="mx-auto mt-8 h-52 max-w-lg border border-primary/35 bg-background/10 p-4 backdrop-blur">
+                  <div className="relative h-full overflow-hidden border border-dashed border-primary/45">
+                    <div className="absolute left-1/2 top-0 h-full w-px bg-primary/30" />
+                    <div className="absolute left-0 top-1/2 h-px w-full bg-primary/30" />
+                    <div className="absolute left-[62%] top-[42%] h-5 w-5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary shadow-[0_0_0_10px_rgba(192,147,79,0.18)]" />
+                  </div>
                 </div>
               </div>
             </div>

@@ -15,10 +15,10 @@ import {
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b border-white/10 bg-background/85 backdrop-blur-xl">
-      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 lg:px-8">
+    <header className="sticky top-0 z-40 border-b border-foreground/10 bg-background/80 backdrop-blur-2xl">
+      <div className="mx-auto flex h-18 max-w-7xl items-center justify-between px-5 lg:px-8">
         <Link href="/" className="flex items-center gap-3">
-          <span className="flex h-10 w-10 items-center justify-center rounded-full border border-primary/35 bg-primary/10 text-primary">
+          <span className="flex h-10 w-10 items-center justify-center rounded-full border border-primary/45 bg-foreground text-primary">
             <Sparkles className="h-5 w-5" />
           </span>
           <span>
@@ -31,12 +31,12 @@ export function SiteHeader() {
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-7 lg:flex">
+        <nav className="hidden items-center gap-2 rounded-full border border-foreground/10 bg-white/35 p-1 shadow-sm lg:flex">
           {navLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
+              className="rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground transition-colors hover:bg-foreground hover:text-background"
             >
               {link.label}
             </Link>
